@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Éspérance - App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2D5A27;    /* Vert forêt profond */
+            --secondary: #8DAA91;  /* Vert sauge */
+            --accent: #C5E1A5;     /* Vert menthe */
+            --bg: #F8FAF8;         /* Fond très clair */
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #e0eadd;
+            display: flex;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        /* Conteneur Mobile */
+        .app-container {
+            width: 100%;
+            max-width: 450px;
+            background-color: var(--bg);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        /* Header */
+        header {
+            padding: 40px 25px 20px;
+            background: var(--white);
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        header h1 {
+            color: var(--primary);
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        header p {
+            color: var(--secondary);
+            font-size: 14px;
+        }
+
+        /* Contenu Principal */
+        main {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            padding-bottom: 100px; /* Espace pour la nav */
+        }
+
+        .page {
+            display: none; /* Masqué par défaut */
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cartes & Sections */
+        .card {
+            background: var(--accent);
+            padding: 20px;
+            border-radius: 20px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .section-box {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(141, 170, 145, 0.2);
+            color: var(--primary);
+            transition: transform 0.2s;
+        }
+
+        .section-box i {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: var(--secondary);
+        }
+
+        /* Chat */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        #chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .bubble {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 15px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .bubble.received {
+            background: var(--white);
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .send-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* Navigation Basse */
+        nav {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: var(--white);
+            padding: 15px 10px 25px;
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #eee;
+            border-radius: 30px 30px 0 0;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: #ccc;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 10px;
+        }
+
+        nav button.active {
+            color: var(--primary);
+            background: var(--bg);
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1>Éspérance</h1>
+        <p id="header-subtitle">Bienvenue dans votre cocon de paix</p>
+    </header>
+
+    <main>
+        <section id="home" class="page active">
+            <div class="card">
+                <h3 style="margin-bottom: 5px;">Pensée de l'instant</h3>
+                <p><i>"L'espérance est le seul bien qui demeure au fond de la boîte."</i></p>
+            </div>
+
+            <div class="grid">
+                <div class="section-box" onclick="alert('Bientôt disponible : Journal de gratitude')">
+                    <i class="fa-solid fa-leaf"></i>
+                    <p>Gratitude</p>
+                </div>
+                <div class="section-box" onclick="alert('Bientôt disponible : Méditations guidées')">
+                    <i class="fa-solid fa-wind"></i>
+                    <p>Respirer</p>
+                </div>
+                <div class="section-box" onclick="alert('Bientôt disponible : Bibliothèque')">
+                    <i class="fa-solid fa-book-open"></i>
+                    <p>Lectures</p>
+                </div>
+                <div class="section-box" onclick="showPage('chat')">
+                    <i class="fa-solid fa-comments"></i>
+                    <p>Chat</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="chat" class="page">
+            <div class="chat-container">
+                <div id="chat-messages">
+                    <div class="bubble received">
+                        <strong>Léa</strong><br>Bonjour tout le monde ! Comment allez-vous aujourd'hui ?
+                    </div>
+                    <div class="bubble received">
+                        <strong>Thomas</strong><br>Ça va super, je me sens très serein avec cette nouvelle interface.
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Partagez votre espoir...">
+                    <button class="send-btn" onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="settings" class="page">
+            <h2 style="margin-bottom: 20px;">Paramètres</h2>
+            <div class="section-box" style="text-align: left; margin-bottom: 10px;">Profil</div>
+            <div class="section-box" style="text-align: left; margin-bottom: 10px;">Notifications</div>
+            <div class="section-box" style="text-align: left; margin-bottom: 10px;">Mode Sombre</div>
+        </section>
+    </main>
+
+    <nav>
+        <button id="btn-home" class="active" onclick="showPage('home')"><i class="fa-solid fa-house"></i></button>
+        <button id="btn-chat" onclick="showPage('chat')"><i class="fa-solid fa-message"></i></button>
+        <button id="btn-settings" onclick="showPage('settings')"><i class="fa-solid fa-gear"></i></button>
+    </nav>
+</div>
+
+<script>
+    function showPage(pageId) {
+        // Masquer toutes les pages
+        document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+        // Désactiver tous les boutons nav
+        document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+
+        // Afficher la page sélectionnée
+        document.getElementById(pageId).classList.add('active');
+        // Activer le bouton correspondant
+        document.getElementById('btn-' + pageId).classList.add('active');
+
+        // Changer le sous-titre selon la page
+        const subtitle = document.getElementById('header-subtitle');
+        if(pageId === 'home') subtitle.innerText = "Bienvenue dans votre cocon de paix";
+        if(pageId === 'chat') subtitle.innerText = "Échanges bienveillants";
+        if(pageId === 'settings') subtitle.innerText = "Ajustez votre expérience";
+    }
+
+    function sendMessage() {
+        const input = document.getElementById('chat-input');
+        const text = input.value.trim();
+        
+        if (text !== "") {
+            const chatMessages = document.getElementById('chat-messages');
+            const newMessage = document.createElement('div');
+            newMessage.className = 'bubble received';
+            // Style différent pour l'utilisateur
+            newMessage.style.alignSelf = 'flex-end';
+            newMessage.style.background = 'var(--primary)';
+            newMessage.style.color = 'white';
+            newMessage.style.borderLeft = 'none';
+            newMessage.style.borderRight = '4px solid var(--accent)';
+            newMessage.style.borderBottomRightRadius = '2px';
+            newMessage.style.borderBottomLeftRadius = '15px';
+
+            newMessage.innerHTML = `<strong>Vous</strong><br>${text}`;
+            chatMessages.appendChild(newMessage);
+            
+            input.value = "";
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+    }
+</script>
+
+</body>
+</html>
